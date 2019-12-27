@@ -1,8 +1,8 @@
-#Introduction
+# Introduction
 
 Wow, this is long-winded.  If you aren't interested in the backstory for how I came to the decision that I want to make yet another Blazor Drag and Drop Component, feel free to read on.  If you are interested in the development process, [head this way](DevProcess).
 
-##Background
+## Background
 
 I did some research on (free) Blazor re-orderable, drag and drop components and was not able to find one that suited my needs. I need a list of drag and drop items in which items can be re-ordered (using either drag and drop or arrow buttons).  There are plenty of examples that are pretty close fits, but then I have the requirement of being able to provide custom item separators and be able to create groups of items on the fly.  
 
