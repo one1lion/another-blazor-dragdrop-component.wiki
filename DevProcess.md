@@ -14,3 +14,6 @@
 - Added parameters to the Drop event for which groupName the item is being dropped into and at what ordered index it is being dropped in
 - Wrote `MoveItem` the function for moving a draggable item and renumbering each affected group's item order to remove gaps and handle duplicate orders - NOTE: by default, we are assuming that groups are alphabetized for now.  We might have a group order later that allows us to specify what order to display the groups (and potentially make the groups drag and drop as well
 - Added a "drop after" element and rigged up the logic for the list items to update while dragging
+- Setup the home page to describe the functionality of what I am dubbing Live Reorder
+- While doing this, decided to have two versions of the drag and drop sample, one that uses DIVs and one that uses Unordered Lists
+- Finished up the simple Sample Drag and Drop page and merged to master to prepare for the next step, which is turning it into a reusable component
