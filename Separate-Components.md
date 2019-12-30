@@ -1,0 +1,17 @@
+# Development Process for Separating into Components:
+- Branched main into new working branch
+- Created a Component Library (modified .NET Standard Class Library)
+- Moved the `DraggableItems` class to the Components project
+- Removed the `draganddrop-compat.js` file (while testing to make sure I didn't lose any functionality, found that the `draganddrop-compat.js` file was no longer needed to make the drag and drop functionality work in Firefox and IE, although I am not sure why)
+- Created an Item component (in the `DraggableItems.Components` library) for both the DIV and the LI versions
+- (Starting with the LI version) Created the parameter for the `DraggableItem<TItem>` that will be used to populate this component
+- Since this is using a generic type, declared a `typeparam TItem` for this component
+- Copy and pasted the code from the sample for one LI
+- Modified it to use the component's parameters
+- Created a `RenderFragment<TItem>` parameter to be used as the Item Template for displaying the item
+- Created the signatures for the event handlers.  The might need to be adjusted as I am looking at the [sample from Chris Sainty](https://chrissainty.com/investigating-drag-and-drop-with-blazor/) and am liking the concept of having the container be a cascading parameter
+- Did the same for the DIV version
+- Since it looks like the different types are going to be similar enough, created a Base component class with a generic type defined: `DragAndDropItemBase<TItem>`
+- Changed the components to inherit from this base class
+- This should make it easy to implement custom DragAndDropItem components once I figure out how to require an element that is draggable
+- Started making the two Group components
