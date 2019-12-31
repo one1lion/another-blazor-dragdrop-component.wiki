@@ -15,3 +15,5 @@
 - Changed the components to inherit from this base class
 - This should make it easy to implement custom DragAndDropItem components once I figure out how to require an element that is draggable
 - Started making the two Group components
+- Decided the Group component could be one with a "Style" switch to determine whether to use UL or DIV
+- Made a `public enum DragAndDropStyle` to switch between list and div type
