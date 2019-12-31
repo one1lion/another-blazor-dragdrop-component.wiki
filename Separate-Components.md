@@ -33,5 +33,4 @@
     - Have a default style that are easily overridden (for times when the default style is acceptable to developer with small tweaks, like color, font-family, font-size)
   - Looking through this list, although it is incomplete, I can trim out some of the features that are making this more challenging to be able to implement it in pieces.  In the project I want to use this for, I have a version of this that is not very customizable and does not implement the needed features.  Remember that the goal for that component is to be used to group together search parameters where a parameter is made up of a field, operator, and criteria.  It is easy to make that into an item, but relating that item with the next item (with an "And" or an "Or") and grouping items together to relate to the next are the challenging parts.  For now, I'm going to take a break.
 
-    
-    
+([Continued in "New Approach"](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/New-Approach))
