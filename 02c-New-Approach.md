@@ -17,7 +17,7 @@ So, here is what I have:
     - `bool DragEnabled`: A flag to indicate whether or not this element should be allowed to be dragged currently
     - `List<string> AllowedTargetNames`: A list of target names (`IDragAndDropElement<T>.Name`s) the item can be dropped into/onto
     - and the method:
-    - `bool CanDrop(string targetName) => targetName != null && AllowedTargetNames != null && AllowedTargetNames.Contains(targetName);`: A predefined property that indicates whether the current element can be dropped into or onto a specified target name
+    - `bool CanDrop(string targetName) => targetName != null && AllowedTargetNames != null && AllowedTargetNames.Contains(targetName);`: A predefined method that indicates whether the current element can be dropped into or onto a specified target name
 - Three Implementations
   - `DragAndDropContainerElement<T> : IDragAndDropElement<T>`:
   - `DraggableGroup<T> : DragAndDropContainerElement<T>, IDraggableElement<T>`: Extends the `DragAndDropContainerElement<T>` by implementing the `IDraggableElement<T>` interface
