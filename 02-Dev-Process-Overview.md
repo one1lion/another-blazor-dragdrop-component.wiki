@@ -4,3 +4,4 @@
 - [Broke the sample down into separate .razor components](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02b-Separate-Components)
 - [Approached the problem from a new angle](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02c-New-Approach)
 - [Refined the Data Structure after having it reviewed](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02d-New-Approach-Second-Iteration)
+- [Added functionality to the data structure](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02e-Building-Up-Data-Structure)
