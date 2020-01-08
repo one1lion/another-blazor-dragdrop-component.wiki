@@ -9,7 +9,7 @@ Let's see how the current structure compares to the [most recent one](https://gi
   - *Property* - **`string Id { get; }`**
   - *Property* - **`string Name { get; set; }`**
   - *Property* - **`IDragAndDropContainer Parent { get; set; }`**
-  - *Property* - **`List<IDragAndDropElement> Siblings => ...`**: reminder that this has predefined logic for identifying other `IDragAndDropElement`s that share this element's parent
+  - *Property* - **`public List<IDragAndDropElement> Siblings => ...`**: reminder that this has predefined logic for identifying other `IDragAndDropElement`s that share this element's parent
   - *Method* - **`public TDragAndDropContainer GroupWith<TDragAndDropContainer>(IDragAndDropElement element, bool showFirst = false) where TDragAndDropContainer : IDragAndDropContainer { /* I'll spell this one out below */ }`**: This one is a mouthful, but let's see what we have.  I decided to provide a predefined method for grouping any two objects that implement `IDragAndDropElement` into a new object that implements `IDragAndDropContainer` that has the two `IDragAndDropElement`s as its children.  The method should also return the new container.  That's the basics of it.  The longer version will be provided in the comments of the code (shown below).  Feel free to read about it below.
 
 ```csharp
