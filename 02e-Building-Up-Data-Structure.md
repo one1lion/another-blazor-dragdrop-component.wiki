@@ -11,8 +11,7 @@ Let's see how the current structure compares to the [most recent one](https://gi
   - *Property* - **`IDragAndDropContainer Parent { get; set; }`**
   - *Property* - **`public List<IDragAndDropElement> Siblings => ...`**: reminder that this has predefined logic for identifying other `IDragAndDropElement`s that share this element's parent
   - *Method* - **`public TDragAndDropContainer GroupWith<TDragAndDropContainer>(IDragAndDropElement element, bool showFirst = false) where TDragAndDropContainer : IDragAndDropContainer { /* I'll spell this one out below */ }`**: This one is a mouthful, but let's see what we have.  I decided to provide a predefined method for grouping any two objects that implement `IDragAndDropElement` into a new object that implements `IDragAndDropContainer` that has the two `IDragAndDropElement`s as its children.  The method should also return the new container.  That's the basics of it.  The longer version will be provided in the comments of the code (shown below).  Feel free to read about it below.
-
-```csharp
+  ```csharp
     /// <summary>
     /// Groups this element with the specified <see cref="DragAndDrop.Components.Interfaces.IDragAndDropElement"/>
     /// into a new <see cref="DragAndDrop.Components.Interfaces.IDragAndDropContainer"/>
@@ -96,11 +95,9 @@ Let's see how the current structure compares to the [most recent one](https://gi
       // Return the newly created IDragAndDropContainer
       return newContainer;
     }
-```
-
+  ```
   - *Method* - **`public IDragAndDropContainer GroupWith(IDragAndDropElement element, bool makeDraggable, bool showFirst = false)`**: The body of this method is below.  This method is a convenience method for returning either a `DragAndDropContainer` or a `DraggableGroup` whose children contains this `DraggableItem<T>` and the specified `IDragAndDropElement element`.  It might be easier then typing `var newContainer = (DraggableGroup)((IDragAndDropElement)elementToBeGrouped).GroupWith<DraggableGroup>(otherElement, showFirst);`, but it can only return one of the implementations of `IDragAndDropContainer` that are predefined in this project, which are currently `DragAndDropContainer` or `DraggableGroup`.
-
-```csharp
+  ```csharp
     /// <summary>
     /// A convenience method for returning either a 
     /// <see cref="DragAndDrop.Components.DragAndDropContainer" /> or a
@@ -123,17 +120,22 @@ Let's see how the current structure compares to the [most recent one](https://gi
       makeDraggable ?
         GroupWith<DraggableGroup>(element, showFirst) :
         GroupWith<DragAndDropContainer>(element, showFirst);
-```
+  ```
 
   - *Method* - **`IDragAndDropElement Clone()`**: Creates a deep copy of this element.  This is currently not implemented anywhere, but I plan on providing predefined code for this in the `IDraggableElement` interface.  I imagine it to be similar to the `GroupWith` methods above.  I will need to take into consideration that the element to be cloned will have reference types as some of the properties, and, given that I have made the decision that it will be a deep copy, I will need to figure out how to create copies of objects for the properties that are references.  
   I was thinking of using `Object.MemberwiseClone`, but since an interface is not a concrete class, this would fail.  I might be able to do that in the override for Clone in `DraggableItem<T>` for creating a copy of `T Item`, though.  Otherwise, I think I will only try to use reflection to see if the current instance that is running this method has a Parent, Children, or Item property...at least to begin with.  I might be able to come up with the logic to check all properties, copy all that are values (the way MemberwiseClone does, I think), run the Clone method on any of the properties that are from one of the implementations known by this universe, and for remaining properties that are references, try to perform the MemberwiseClone for them.  That's a lot to think about.
 
 - *Interface* - **`IDragAndDropContainer : IDragAndDropElement`**
   - *Property* - **`IList<IDragAndDropElement> Children { get; set; }`**
-  - *Method* - **`AddChild`**
-  - *Method* - **`MoveChild`**
-  - *Method* - **`RemoveChild`**
-  - *Method* - **`CopyChild`**
+  - *Method* - **`public void AddChild(IDragAndDropElement element, int? targetIndex = default) { ... }`**: A predefined method for adding an element that does not already exist as a child of this `IDragAndDropContainer`.
+  - *Method* - **`public void AppendChild(IDragAndDropElement element) { AddChild(element); }`**: A predefined convenience method that performs the same operation as `AddChild(element);`.  That is, it appends an element that does not already exist as a child of this `IDragAndDropContainer`.
+  - *Method* - **`public void PrependChild(IDragAndDropElement element) { AddChild(element, 0); }`**: A predefined convenience method that performs the same operation as `AddChild(element, 0);`.  That is, it prepends an element that does not already exist as a child of this `IDragAndDropContainer`.
+  - *Method* - **`public void MoveChild(IDragAndDropElement existingChild, int? targetIndex = default) { ... }`**: A predefined method for moving an existing element within the list of children to a target index.
+  - *Method* - **`public void MoveChild(int index, int? targetIndex = default) { ... }`**: A predefined method for moving an existing child at a specified index to a target index.
+  - *Method* - **`public IDragAndDropElement RemoveChild(IDragAndDropElement element) { ... }`**: A predefined method for removing an existing child of this `IDragAndDropContainer`.  It returns the removed child element.
+  - *Method* - **`public IDragAndDropElement RemoveChild(int index) { ... }`**: A predefined method for removing an existing child of this `IDragAndDropContainer` by its index.  It returns the removed child element.
+  - *Method* - **`public IDragAndDropElement CopyChild(IDragAndDropElement existingChild, IDragAndDropContainer toContainer, int? targetIndex = default) { ... }`**: A predefined method for copying an existing child of this `IDragAndDropContainer`.  The target `IDragAndDropContainer` can be the same or different. If the target index is default, then the copied element will be added to the end.
+  - *Method* - **`public IDragAndDropElement CopyChild(int index, IDragAndDropContainer toContainer, int? targetIndex = default) { ... }`**: A predefined method for copying an existing child of this `IDragAndDropContainer` by its index.  The target `IDragAndDropContainer` can be the same or different. If the target index is default, then the copied element will be added to the end. 
 - *Interface* - **`IDraggableElement : IDragAndDropElement`**
   - *Property* - **`DragEnabled { get; set; }`**
   - *Property* - **`List<string> AllowedTargetNames { get; set; }`**
