@@ -140,6 +140,10 @@ Let's see how the current structure compares to the [most recent one](https://gi
   - *Property* - **`DragEnabled { get; set; }`**
   - *Property* - **`List<string> AllowedTargetNames { get; set; }`**
   - *Method* - **`public bool CanDrop(IDragAndDropContainer container) => ...`**: reminder that this has predefined logic for determining whether `this` can be dropped into a specified `IDragAndDropContainer`
+  - *Method* - **`public bool AddTo(IDragAndDropContainer targetContainer, int? targetIndex = default) { ... }`**: A predefined method for adding this element to the specified container at the specified index
+  - *Method* - **`public bool CopyTo(IDragAndDropContainer targetContainer, int? targetIndex = default) { ... }`**: A predefined method for copying this element to the specified container at the specified index
+  - *Method* - **`public IDraggableElement RemoveFrom(IDragAndDropContainer targetContainer) { ... }`**: A predefined method for removing this element from the specified container
+  - *Method* - **`public bool Move(IDragAndDropContainer targetContainer, int? targetIndex = default) { ... }`**: A predefined method for moving this element to a specified container at the specified index
 
 I added a couple of interfaces, but have not fully fleshed them out.  They are in their early stages of thought, but I did not want to forget about them.  They are intended to represent different, more specific categories of elements within the DragAndDrop universe.
 
