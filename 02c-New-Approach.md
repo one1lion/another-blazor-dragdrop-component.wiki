@@ -14,7 +14,7 @@ So, here is what I have:
     - `public List<IDragAndDropElement<T>> Siblings => Parent?.Children?.Where(s => s.Id != Id).ToList()`: A predefined property that generates a list representing `IDragAndDropElement<T>`s that are to be nested within the containing `IDragAndDropElement<T>`'s parent element that have a different Id than `this.Id`.
   - `IDraggableElement<T> : IDragAndDropElement<T>` - An `IDragAndDropElement<T>` that is specified to be draggable.  It extends the specification for `IDragAndDropElement<T>` by adding the properties:
     - `int Order`: A numerical value indicating in which order should this item appear in the container it is in
-    - `bool DragEnabled`: A flag to indicate whether or not this element should be allowed to be dragged currently
+    - `bool DragEnabled`: A flag to indicate whether or not this element should currently be allowed to be dragged
     - `List<string> AllowedTargetNames`: A list of target names (`IDragAndDropElement<T>.Name`s) the item can be dropped into/onto
     - and the method:
     - `bool CanDrop(string targetName) => targetName != null && AllowedTargetNames != null && AllowedTargetNames.Contains(targetName);`: A predefined method that indicates whether the current element can be dropped into or onto a specified target name
