@@ -18,7 +18,7 @@
 - Decided the Group component could be one with a "Style" switch to determine whether to use UL or DIV
 - Made a `public enum DragAndDropStyle` to switch between list and div type
 - Started working on the `DragAndDropContainer<TItem>` component
-- Used the Chris Sainty's approach for passing the Container as a cascading parameter and considered alternatives to using an generic RenderFragment
+- Used the Chris Sainty's approach for passing the Container as a cascading parameter and considered alternatives to using a generic RenderFragment
   - Thoughts: I want this to be 1 or more DragAndDropGroups.  I also want to allow the TItem to be any type.  My first thought and run-through required a `GroupPropertyName` and used reflection to set the wrapping `DraggableItem`'s  `GroupName` property.  I would prefer that the TItem could be anything that does not need a GroupName.  That would defeat the purpose of the DraggableItem wrapper.  However, if the developer does have an object that has a property they want to use as the GroupName, I want to allow them to specify it and the groups to be auto-generated based on that.  I'll start with that in mind since it is mostly done.
   - More Thoughts: I believe I am spinning in circles trying to determine how to best accomplish the flexibility I am trying to achieve.  Let's look at this again.  The features I want are (from the mindset of the developer using the component):
     - Multiple drag and drop groups that can have items dragged between and/or within them
