@@ -21,7 +21,7 @@ The three implementations we have are below.  For all of them, the default const
 - *Class* - **`DragAndDropContainer : IDragAndDropContainer`**: An implementation of `IDragAndDropContainer` that allows `IDragAndDropElement`s to be added as child elements. 
 - *Class* - **`DraggableItem<T> : IDraggableElement`**: An implementation of `IDraggableElement` that wraps any developer-defined type `T` into an object/component that can be dragged onto/into `IDragAndDropContainer`s.
   - Added *Property* - `public T Item { get; set; }`: The item being wrapped by this draggable element.
-- *Class* - **`DraggableGroup : IDraggableElement, IDragAndDropContainer`**: An implementation of `IDraggableElement and `IDragAndDropContainer` that can be dragged onto/into other `IDragAndDropContainer`s, moving the entire group (with its children) into the target `IDragAndDropContainer`
+- *Class* - **`DraggableGroup : IDraggableElement, IDragAndDropContainer`**: An implementation of `IDraggableElement` and `IDragAndDropContainer` that can be dragged onto/into other `IDragAndDropContainer`s, moving the entire group (with its children) into the target `IDragAndDropContainer`
 
 That will do it for the current iteration of the data structure that meets all of the requirements except for the built-in or specification for the methods needed to Add, Remove, and Move items; as well as the requirement to relate items using separators and groupings.  That is coming up, so stay tuned.
 
