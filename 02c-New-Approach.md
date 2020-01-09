@@ -11,7 +11,7 @@ So, here is what I have:
     - `string Name`: A property that can be used as a name for that specific element, or for the name of the group which that element belongs
     - `IDragAndDropElement<T> Parent`: A nullable object representing the parent `IDragAndDropElement<T>`.  If this is null, then the element does not have a parent.
     - `IList<IDragAndDropElement<T>> Children`: A nullable list representing `IDragAndDropElement<T>`s that are to be nested within the containing `IDragAndDropElement<T>` element.  The children's parents will be the containing `IDragAndDropElement<T>` (i.e. `this`)
-    - `public List<IDragAndDropElement<T>> Siblings => Parent?.Children?.Where(s => s.Id != Id).ToList()`: A predefined property that generates a list representing `IDragAndDropElement<T>`s that are to be nested within the containing `IDragAndDropElement<T>`'s parent element that have a different Id that `this.Id`.
+    - `public List<IDragAndDropElement<T>> Siblings => Parent?.Children?.Where(s => s.Id != Id).ToList()`: A predefined property that generates a list representing `IDragAndDropElement<T>`s that are to be nested within the containing `IDragAndDropElement<T>`'s parent element that have a different Id than `this.Id`.
   - `IDraggableElement<T> : IDragAndDropElement<T>` - An `IDragAndDropElement<T>` that is specified to be draggable.  It extends the specification for `IDragAndDropElement<T>` by adding the properties:
     - `int Order`: A numerical value indicating in which order should this item appear in the container it is in
     - `bool DragEnabled`: A flag to indicate whether or not this element should be allowed to be dragged currently
