@@ -154,7 +154,7 @@ I added a couple of interfaces, but have not fully fleshed them out.  They are i
 - *Class* - **`DragAndDropContainer : IDragAndDropContainer`**
 - *Class* - **`DragAndDropItem<T> : IDragAndDropElement`**: A new class that is an implementation of `IDragAndDropElement` that wraps content.  It is the basic implementation of the smallest (? ...topmost, maybe? ...possibly innermost?) element that can be used in the drag and drop universe which also wraps content of any type.  This is where the additional property (the item wrapped by this element) is now defined
   - *Property* - **`public T Item { get; set; }`**
-- *Class* - **`DraggableItem<T> : DragAndDropItem<T>, IDraggableElement`**: This is now defined as a `DragAndDropItem` that also implements `IDraggableElement`. Aside from the two implemented properties, 
+- *Class* - **`DraggableItem<T> : DragAndDropItem<T>, IDraggableElement`**: This is now defined as a `DragAndDropItem` that also implements `IDraggableElement`.
 - *Class* - **`DraggableGroup : DragAndDropContainer, IDraggableElement`**: I changed this back to be an extension of `DragAndDropContainer` that also implements `IDraggableElement` so that it could inherit everything that a `DragAndDropContainer` already has implemented.
 
 The next page will most likely discuss the `Clone` method since that is what I plan to work on next.  After that, I'll work on verifying that the data structure does what is expected (which I started doing in the `TestDataStructure.razor` and `DragAndDropSampleUsingDataStructure.razor` files in the Blazor project).
