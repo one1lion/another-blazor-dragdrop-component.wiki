@@ -96,7 +96,7 @@ Let's see how the current structure compares to the [most recent one](https://gi
       return newContainer;
     }
   ```
-  - *Method* - **`public IDragAndDropContainer GroupWith(IDragAndDropElement element, bool makeDraggable, bool showFirst = false)`**: The body of this method is below.  This method is a convenience method for returning either a `DragAndDropContainer` or a `DraggableGroup` whose children contains this `DraggableItem<T>` and the specified `IDragAndDropElement element`.  It might be easier then typing `var newContainer = (DraggableGroup)((IDragAndDropElement)elementToBeGrouped).GroupWith<DraggableGroup>(otherElement, showFirst);`, but it can only return one of the implementations of `IDragAndDropContainer` that are predefined in this project, which are currently `DragAndDropContainer` or `DraggableGroup`.
+  - *Method* - **`public IDragAndDropContainer GroupWith(IDragAndDropElement element, bool makeDraggable, bool showFirst = false)`**: The body of this method is below.  This method is a convenience method for returning either a `DragAndDropContainer` or a `DraggableGroup` whose children contains this `DraggableItem<T>` and the specified `IDragAndDropElement element`.  It might be easier than typing `var newContainer = (DraggableGroup)((IDragAndDropElement)elementToBeGrouped).GroupWith<DraggableGroup>(otherElement, showFirst);`, but it can only return one of the implementations of `IDragAndDropContainer` that are predefined in this project, which are currently `DragAndDropContainer` or `DraggableGroup`.
   ```csharp
     /// <summary>
     /// A convenience method for returning either a 
