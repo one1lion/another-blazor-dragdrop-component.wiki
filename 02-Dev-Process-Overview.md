@@ -6,3 +6,4 @@
 - [Refined the Data Structure after having it reviewed](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02d-New-Approach-Second-Iteration)
 - [Added functionality to the data structure](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02e-Building-Up-Data-Structure)
 - [Developed the Clone method for an IDragAndDropElement](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02f-The-Clone-Method)
+- [Copy/Pasted the implementation from the project I have been creating this for](https://github.com/one1lion/another-blazor-dragdrop-component/wiki/02g-Copy-Pasta)
