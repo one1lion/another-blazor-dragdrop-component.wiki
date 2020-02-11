@@ -1,6 +1,6 @@
 # Introduction
 
-Wow, this is long-winded.  If you are interested in the backstory for how I came to the decision that I want to make yet another Blazor Drag and Drop Component, feel free to read on.  If you are interested in the development process, [head this way](02-Dev-Process-Overview).
+Wow, this is long-winded.  If you are interested in the backstory for how I came to the decision that I want to make yet another Blazor Drag and Drop Component, feel free to read on.  If you are interested in the development process, [head this way](02-Dev-Process).
 
 ## Background
 
